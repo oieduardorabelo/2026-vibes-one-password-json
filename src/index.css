@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f4efe5;
+  --color-canvas-2: #e9e1d3;
+  --color-panel: #fffdf8;
+  --color-panel-hover: #f9f2e6;
+  --color-panel-active: #efe4d2;
+
+  --color-rule: #d4c8b4;
+  --color-rule-light: #e3d8c7;
+
+  --color-bright: #19140d;
+  --color-body: #4d4337;
+  --color-dim: #7a7062;
+
+  --color-accent: #92622c;
+  --color-accent-bright: #b07735;
+  --color-accent-muted: rgba(146, 98, 44, 0.12);
+
+  --color-amber: #c9852f;
+  --color-amber-bright: #de9b48;
+  --color-amber-muted: rgba(201, 133, 47, 0.12);
+
+  --color-success: #2f7f45;
+  --color-danger: #b0463f;
+  --color-warn: #c07f2e;
+
+  --font-sans: "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", "IBM Plex Mono", "Fira Code", "JetBrains Mono", monospace;
+}
+
+body {
+  @apply bg-canvas text-bright font-sans antialiased;
+  min-height: 100vh;
+  overflow: hidden;
+  background-image:
+    radial-gradient(1200px 500px at 80% -10%, rgba(201, 133, 47, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 90%, rgba(146, 98, 44, 0.06), transparent 55%);
+}
+
+#root {
+  @apply h-screen;
+}
+
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+.glass {
+  background: rgba(255, 253, 247, 0.88);
+  border: 1px solid rgba(118, 96, 66, 0.2);
+  box-shadow: 0 20px 40px rgba(47, 34, 17, 0.05);
+}
+
+.glass-strong {
+  background: rgba(255, 253, 247, 0.95);
+  border: 1px solid rgba(118, 96, 66, 0.26);
+  box-shadow: 0 24px 46px rgba(47, 34, 17, 0.07);
+}
+
+.glass-subtle {
+  background: rgba(251, 245, 236, 0.75);
+  border: 1px solid rgba(118, 96, 66, 0.14);
+}
+
+.glow-teal,
+.glow-amber,
+.glow-teal-sm {
+  box-shadow: none;
+}
+
+.connection-backdrop {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 500px at 100% -10%, rgba(201, 133, 47, 0.14), transparent 60%),
+    radial-gradient(1000px 560px at -15% 100%, rgba(146, 98, 44, 0.1), transparent 58%),
+    linear-gradient(180deg, #f8f4eb 0%, #f1e8d9 100%);
+}
+
+.display-heading {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  @apply inline-block rounded-full;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(118, 96, 66, 0.18);
+  border-top-color: var(--color-accent);
+  animation: spin 0.8s linear infinite;
+}
+.spinner-sm {
+  width: 12px;
+  height: 12px;
+}
+
+@utility content-loading {
+  @apply flex-1 flex items-center justify-center gap-3 text-dim text-sm;
+}
+
+@utility empty-state {
+  @apply flex-1 flex flex-col items-center justify-center gap-3 text-dim text-sm;
+}
